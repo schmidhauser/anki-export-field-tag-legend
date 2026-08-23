@@ -92,6 +92,6 @@ is exported as:
 
 ## Compatibility
 
-Tested with Anki 26.08 on macOS Tahoe 26.5. Windows and Linux have not yet been tested.
+Tested with Anki 26.08 on macOS Tahoe 26. Windows and Linux have not yet been tested.
 
 Suggestions and bug reports are welcome. Please [open an issue on GitHub](https://github.com/schmidhauser/anki-export-field-tag-legend-as-text/issues).

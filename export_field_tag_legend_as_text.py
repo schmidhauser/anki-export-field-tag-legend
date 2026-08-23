@@ -6,11 +6,71 @@ from pathlib import Path
 import re
 
 from aqt import mw
-from aqt.qt import QAction, QApplication, QFileDialog, qconnect
+from aqt.qt import (
+    QAction,
+    QApplication,
+    QFileDialog,
+    QMenu,
+    qconnect,
+)
 from aqt.utils import showWarning, tooltip
 
 
 HTML_COMMENT_PATTERN = re.compile(r"<!--(.*?)-->", re.DOTALL)
+
+EXPORT_MENU_OBJECT_NAME = "schmidhauser_export_menu"
+EXPORT_GROUP_PROPERTY = "schmidhauser_export_group"
+
+
+def get_export_menu() -> QMenu:
+    menu_bar = mw.menuBar()
+
+    existing_menu = menu_bar.findChild(QMenu, EXPORT_MENU_OBJECT_NAME)
+    if existing_menu is not None:
+        return existing_menu
+
+    export_menu = QMenu("Export", menu_bar)
+    export_menu.setObjectName(EXPORT_MENU_OBJECT_NAME)
+    menu_bar.insertMenu(mw.form.menuHelp.menuAction(), export_menu)
+
+    return export_menu
+
+
+def add_export_action_group(
+    group_name: str,
+    copy_action: QAction,
+    save_action: QAction,
+) -> None:
+    export_menu = get_export_menu()
+
+    copy_action.setProperty(EXPORT_GROUP_PROPERTY, group_name)
+    save_action.setProperty(EXPORT_GROUP_PROPERTY, group_name)
+
+    sort_key = group_name.casefold()
+
+    before_action = next(
+        (
+            action
+            for action in export_menu.actions()
+            if isinstance(
+                existing_group := action.property(EXPORT_GROUP_PROPERTY),
+                str,
+            )
+            and existing_group.casefold() > sort_key
+        ),
+        None,
+    )
+
+    if before_action is None:
+        if export_menu.actions():
+            export_menu.addSeparator()
+
+        export_menu.addAction(copy_action)
+        export_menu.addAction(save_action)
+    else:
+        export_menu.insertAction(before_action, copy_action)
+        export_menu.insertAction(before_action, save_action)
+        export_menu.insertSeparator(before_action)
 
 
 def configured_options() -> tuple[str, str, str]:
@@ -208,5 +268,8 @@ apply_shortcuts(config)
 
 mw.addonManager.setConfigUpdatedAction(__name__, apply_shortcuts)
 
-mw.form.menuTools.addAction(copy_action)
-mw.form.menuTools.addAction(save_action)
+add_export_action_group(
+    "Field and Tag Legend",
+    copy_action,
+    save_action,
+)

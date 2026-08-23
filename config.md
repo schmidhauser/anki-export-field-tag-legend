@@ -28,10 +28,10 @@ The add-on only reads the template; it does not modify the template or any other
 
 #### Shortcuts
 
-`shortcut_save` sets the shortcut for **Save Field and Tag Legend as Text…** The default shortcut is `Meta+Ctrl+Shift+L` (`⌃⇧⌘L`); set it to `""` to disable it.
-
 `shortcut_copy` sets the shortcut for **Copy Field and Tag Legend as Text**. It is disabled by default.
 
-No restart is required.
+`shortcut_save` sets the shortcut for **Save Field and Tag Legend as Text…** The default is `Meta+Ctrl+Shift+L` (`⌃⇧⌘L`); set it to `""` to disable it.
 
 On macOS, Qt interprets `Meta` as Control (`⌃`), `Ctrl` as Command (`⌘`), `Alt` as Option (`⌥`), and `Shift` as Shift (`⇧`).
+
+No restart is required.
