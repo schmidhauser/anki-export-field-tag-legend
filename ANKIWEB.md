@@ -2,16 +2,16 @@ Larger or more specialized Anki collections often rely on custom fields to organ
 
 Ideally this documentation should reside within the collection itself rather than in an external file. One simple way to achieve this is to store a field and tag legend as an HTML comment in a card template: the text remains hidden during review but is easy to inspect or edit and stays with the collection. This add-on exports the complete legend as plain text with a single command, either to the clipboard or to a file.
 
-**Export Field and Tag Legend as Text** is designed to complement **[Selected Notes to Structured Text](https://ankiweb.net/shared/info/1694585841)** and **[Export Tags as Text](https://ankiweb.net/shared/info/550673409)**. The first exports selected notes, the second exports the collection-wide tag inventory, and this add-on exports the conventions that explain the fields and tags.
-
-<img src="https://raw.githubusercontent.com/schmidhauser/anki-export-field-tag-legend-as-text/refs/heads/main/export_field_tag_legend_as_text-1.png" alt="Tools menu with Field and Tag Legend commands" align="right" width="232">
+**[Export Field and Tag Legend as Text](https://ankiweb.net/shared/info/1931887561)** complements **[Export Deck Tree as Text](https://ankiweb.net/shared/info/1358364553)**, **[Export Note Types as Text](https://ankiweb.net/shared/info/1033830704)**, and **[Export Tags as Text](https://ankiweb.net/shared/info/550673409)**. Together, these four add-ons provide collection-level context. In the Browser, **[Selected Notes to Structured Text](https://ankiweb.net/shared/info/1694585841)** supplies the selected notes to which that context can be applied, whether for assessment or as exemplars for note generation.
 
 ## Usage
 
+<img src="https://raw.githubusercontent.com/schmidhauser/anki-export-field-tag-legend-as-text/refs/heads/main/export-field-tag-legend-as-text-1.png" alt="Export menu with Field and Tag Legend commands" align="right" width="232">
+
 Choose either of the following menu items:
 
-* **Tools → Copy Field and Tag Legend as Text**
-* **Tools → Save Field and Tag Legend as Text…**
+* **Export → Copy Field and Tag Legend as Text**
+* **Export → Save Field and Tag Legend as Text…**
 
 Both commands export the same legend: **Copy Field and Tag Legend as Text** places it on the clipboard; **Save Field and Tag Legend as Text…** writes it to a UTF-8 text file, by default named `anki-field-tag-legend-YYYY-MM-DD.txt`.
 
@@ -50,7 +50,7 @@ The marker must occur exactly once in the configured front template. The comment
 The add-on only reads the template; it does not modify the template or any other part of the collection.
 
 <p>
-    <img src="https://raw.githubusercontent.com/schmidhauser/anki-export-field-tag-legend-as-text/refs/heads/main/export_field_tag_legend_as_text-2.png" alt="Field and Tag Legend stored in a card template" width="800">
+    <img src="https://raw.githubusercontent.com/schmidhauser/anki-export-field-tag-legend-as-text/refs/heads/main/export-field-tag-legend-as-text-2.png" alt="Field and Tag Legend stored in a card template" width="800">
 </p>
 
 ### Shortcuts
