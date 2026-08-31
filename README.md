@@ -4,7 +4,7 @@ Larger or more specialized Anki collections often rely on custom fields to organ
 
 Ideally this documentation should reside within the collection itself rather than in an external file. One simple way to achieve this is to store a field and tag legend as an HTML comment in a card template: the text remains hidden during review but is easy to inspect or edit and stays with the collection. This add-on exports the complete legend as plain text with a single command, either to the clipboard or to a file.
 
-**[Export Field and Tag Legend as Text](https://github.com/schmidhauser/anki-export-field-tag-legend-as-text)** complements **[Export Deck Tree as Text](https://github.com/schmidhauser/anki-export-deck-tree-as-text)**, **[Export Note Types as Text](https://github.com/schmidhauser/anki-export-note-types-as-text)**, and **[Export Tags as Text](https://github.com/schmidhauser/anki-export-tags-as-text)**. Together, these four add-ons provide collection-level context. In the Browser, **[Selected Notes to Structured Text](https://github.com/schmidhauser/anki-selected-notes-to-structured-text)** supplies the selected notes to which that context can be applied, whether for assessment or as exemplars for note generation.
+**[Export Field and Tag Legend as Text](https://github.com/schmidhauser/anki-export-field-tag-legend-as-text)** complements **[Export Deck Guide as Text](https://github.com/schmidhauser/anki-export-deck-guide-as-text)**, **[Export Deck Tree as Text](https://github.com/schmidhauser/anki-export-deck-tree-as-text)**, **[Export Note Types as Text](https://github.com/schmidhauser/anki-export-note-types-as-text)**, and **[Export Tags as Text](https://github.com/schmidhauser/anki-export-tags-as-text)**. Together, these five add-ons provide collection-level context. In the Browser, **[Selected Notes to Structured Text](https://github.com/schmidhauser/anki-selected-notes-to-structured-text)** supplies the selected notes to which that context can be applied, whether for assessment or as exemplars for note generation.
 
 ## Installation
 
@@ -71,7 +71,7 @@ The add-on only reads the template; it does not modify the template or any other
 
 `shortcut_copy` sets the shortcut for **Copy Field and Tag Legend as Text**. It is disabled by default.
 
-On macOS, Qt interprets `Meta` as Control (`⌃`), `Ctrl` as Command (`⌘`), `Alt` as Option (`⌥`), and `Shift` as `⇧`.
+On macOS, Qt interprets `Meta` as Control (`⌃`), `Ctrl` as Command (`⌘`), `Alt` as Option (`⌥`), and `Shift` as Shift (`⇧`).
 
 No restart is required.
 
